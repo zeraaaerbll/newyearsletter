@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a31">
+  <title>A New Year Letter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- 1 · Welcome -->
+  <section class="page" id="welcome" aria-label="Welcome" role="button" tabindex="0">
+    <div class="card paper-card">
+      <img class="st st-angel float" src="img/angel.png" alt="">
+      <img class="st st-candle float d2" src="img/candle.png" alt="">
+      <div class="content"><h1 class="t-xl">Welcome</h1></div>
+    </div>
+  </section>
+
+  <!-- 2 · Your name -->
+  <section class="page" id="name" aria-label="Your name">
+    <div class="card paper-card">
+      <img class="st st-cocoa float" src="img/cocoa.png" alt="">
+      <img class="st st-snowman float d2" src="img/snowman.png" alt="">
+      <form class="content" id="nameForm" autocomplete="off">
+        <label class="t-lg" for="nameInput">Your Name:</label>
+        <input id="nameInput" class="field" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+        <button class="btn" type="submit" id="nameNext" disabled>Next</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3 · Letter text -->
+  <section class="page" id="message" aria-label="Write your letter">
+    <div class="card paper-card">
+      <img class="st st-globe float" src="img/globe.png" alt="">
+      <img class="st st-mistletoe float d2" src="img/mistletoe.png" alt="">
+      <form class="content top" id="msgForm" autocomplete="off">
+        <h2 class="t-lg">Happy New Year</h2>
+        <label class="t-md" for="msgInput">Leave a new year letter for a friend:</label>
+        <textarea id="msgInput" class="field area" maxlength="280"></textarea>
+        <button class="btn" type="submit" id="msgNext" disabled>Next</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4 · Choose envelope -->
+  <section class="page" id="choose" aria-label="Choose an envelope">
+    <div class="choices">
+      <button class="card pick" data-color="green" aria-label="Green envelope" style="background-image:url(img/card_green.png)"></button>
+      <button class="card pick" data-color="red" aria-label="Red envelope" style="background-image:url(img/card_red.png)"></button>
+    </div>
+  </section>
+
+  <!-- 5 / 6 · Envelope (sender preview + receiver) -->
+  <section class="page" id="envelope" aria-label="Envelope" role="button" tabindex="0">
+    <div class="card env" id="envCard">
+      <div class="paper-text" id="paperText">
+        <div class="paper-in"><p class="pm" id="pm"></p><p class="ps" id="ps"></p></div>
+      </div>
+      <p class="hint" id="envHint">tap to screen to send</p>
+    </div>
+  </section>
+
+  <!-- 7 · Sent -->
+  <section class="page" id="sent" aria-label="Letter received">
+    <div class="card paper-card">
+      <div class="content">
+        <p class="t-md">Letter is received<br>Share it with your friend</p>
+        <button class="heart" id="shareBtn" aria-label="Share the link">
+          <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 27.5C6 20 2.5 15.5 2.5 10.2 2.5 6.2 5.6 3.2 9.4 3.2c2.6 0 5 1.4 6.6 3.7 1.6-2.3 4-3.7 6.6-3.7 3.8 0 6.9 3 6.9 7 0 5.3-3.5 9.8-13.5 17.3z"/></svg>
+        </button>
+        <button class="link" id="againBtn" type="button">write another letter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Incoming -->
+  <section class="page" id="incoming" aria-label="You have a letter" role="button" tabindex="0">
+    <div class="card paper-card">
+      <div class="content">
+        <p class="from" id="fromName"></p>
+        <p class="t-md">has a letter for you<br>tap to screen to open it</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · Leave a note -->
+  <section class="page" id="note" aria-label="Leave a note" role="button" tabindex="0">
+    <div class="card paper-card">
+      <div class="content"><p class="t-md">Tap to screen to<br>leave a note</p></div>
+    </div>
+  </section>
+
+  <!-- Opened letter -->
+  <div id="letterWrap" class="letter-wrap" hidden role="button" tabindex="0" aria-label="Close letter">
+    <article class="letter">
+      <p class="l-msg" id="lMsg"></p>
+      <p class="l-sig" id="lSig"></p>
+    </article>
+    <p class="l-hint">tap to screen to continue</p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
